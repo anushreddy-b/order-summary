@@ -6,8 +6,6 @@ import com.greenko.model.OrderStatus;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +14,10 @@ public class OrderLoader {
     public static List<Order> loadOrders(String csvFilePath) {
         List<Order> orders = new ArrayList<>();
 
-        try (BufferedReader br = new BufferedReader(new FileReader("orders.csv"))) {
+        String path = csvFilePath == null || csvFilePath.trim().isEmpty()
+                ? "orders.csv"
+                : csvFilePath.trim();
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
             String line;
             br.readLine();
             while ((line = br.readLine()) != null) {
